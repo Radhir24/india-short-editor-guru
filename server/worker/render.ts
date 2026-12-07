@@ -189,7 +189,10 @@ export function buildAss(
 ScriptType: v4.00+
 PlayResX: ${size.w}
 PlayResY: ${size.h}
-WrapStyle: 2
+; 0 = smart word wrapping inside the left/right margins. Never 2: that turns
+; wrapping off, so long Telugu lines at a large font size get clipped at the
+; frame edges instead of being broken into readable lines.
+WrapStyle: 0
 ScaledBorderAndShadow: yes
 
 [V4+ Styles]
