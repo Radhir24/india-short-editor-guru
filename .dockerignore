@@ -1,0 +1,16 @@
+node_modules
+dist
+build
+data
+storage
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+*.log
+artifacts
+supabase
+fly.toml
+render.yaml
+README.md

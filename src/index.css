@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    @apply bg-ink-950 text-slate-100 antialiased;
+    background-image:
+      radial-gradient(60rem 30rem at 15% -10%, rgba(255, 159, 28, 0.12), transparent 60%),
+      radial-gradient(50rem 30rem at 90% 0%, rgba(168, 85, 247, 0.12), transparent 60%),
+      radial-gradient(40rem 40rem at 50% 100%, rgba(244, 63, 94, 0.06), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-saffron-500/30 text-white;
+  }
+
+  * {
+    scrollbar-color: #2a2a3b transparent;
+    scrollbar-width: thin;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight text-white;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px; /* prevents iOS zoom on focus */
+  }
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/[0.07] bg-white/[0.03] backdrop-blur-xl;
+  }
+
+  .card {
+    @apply rounded-2xl border border-white/[0.07] bg-ink-900/80 shadow-card;
+  }
+
+  .label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-wide text-slate-400;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-white/10 bg-ink-850 px-3.5 py-2.5 text-sm text-slate-100
+      placeholder:text-slate-500 focus:border-saffron-500/60 focus:outline-none
+      focus:ring-2 focus:ring-saffron-500/20 disabled:opacity-60;
+  }
+
+  .link {
+    @apply text-saffron-400 underline-offset-4 hover:underline;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04]
+      px-2.5 py-1 text-xs font-medium text-slate-300;
+  }
+
+  .brand-text {
+    @apply bg-brand-sweep bg-clip-text text-transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
