@@ -27,9 +27,11 @@ services:
         value: radhirkamala@gmail.com
       - key: SESSION_SECRET
         generateValue: true
-      # Public URL of the service, e.g. https://india-short-editor-guru.onrender.com
-      - key: APP_ORIGIN
-        sync: false
+      # APP_ORIGIN is optional on Render: the app falls back to the service's own
+      # RENDER_EXTERNAL_URL (https://<name>.onrender.com). Set it only for a
+      # custom domain.
+      # - key: APP_ORIGIN
+      #   value: https://your.domain
       - key: OPENAI_API_KEY
         sync: false
       - key: GEMINI_API_KEY

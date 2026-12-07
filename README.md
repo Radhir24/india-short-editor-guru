@@ -227,7 +227,7 @@ HarfBuzz, so Telugu captions shape correctly). `docker-entrypoint.sh` runs as ro
 | Setting | Required | Notes |
 | --- | --- | --- |
 | `SESSION_SECRET` | **yes** | 48 random bytes, hex. The server refuses to boot without it in production. Generate: `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"` |
-| `APP_ORIGIN` | **yes** | Exact public URL, no trailing slash, e.g. `https://india-short-editor-guru.fly.dev`. Used for verification links and the same-origin guard. |
+| `APP_ORIGIN` | auto | Exact public URL, no trailing slash, e.g. `https://india-short-editor-guru.fly.dev`. Used for verification links and the same-origin guard. Left unset it is taken from the host (`RENDER_EXTERNAL_URL` on Render, `https://$FLY_APP_NAME.fly.dev` on Fly); set it explicitly only for a custom domain. |
 | `INTENDED_ADMIN_EMAIL` | recommended | `radhirkamala@gmail.com`. The account is promoted to admin **only** after that email registers and verifies. |
 | `OPENAI_API_KEY` | for rendering | Planning + Whisper transcription. Without it jobs stop at `awaiting_setup` and credits are refunded. |
 | `GEMINI_API_KEY` | optional | Fallback planner when OpenAI is unavailable. |
@@ -270,11 +270,11 @@ fly status && fly logs
 `auto_stop_machines = false` so a machine is never suspended mid-render.
 
 ### Render
-Create a Blueprint from `render.yaml` (or a Docker web service pointing at the repo). Render prompts
-for the `sync: false` values (`APP_ORIGIN`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, `SMTP_URL`, `MAIL_FROM`),
-generates `SESSION_SECRET`, and creates the 10 GB `iseg-data` disk at `/data`. Disks require the Starter
-plan or higher. Set `APP_ORIGIN` to the `*.onrender.com` URL Render shows, then deploy. First boot logs
-the listening port, the SQLite path and the storage path.
+New → Blueprint, pick this repo, Apply. Render generates `SESSION_SECRET`, creates the 10 GB `iseg-data`
+disk at `/data` and only asks for the `sync: false` values (`OPENAI_API_KEY`, `GEMINI_API_KEY`,
+`SMTP_URL`, `MAIL_FROM`). Disks require the Starter plan or higher. `APP_ORIGIN` is not needed: the app
+uses Render's own `RENDER_EXTERNAL_URL`. First boot logs the listening port, the SQLite path and the
+storage path.
 
 ### Operator activation checklist after first deploy
 1. Open the URL, sign up with `INTENDED_ADMIN_EMAIL`, and verify. With `SMTP_URL` set the email arrives;

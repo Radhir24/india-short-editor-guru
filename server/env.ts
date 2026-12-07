@@ -24,12 +24,28 @@ function loadEnvFile(file = path.join(process.cwd(), ".env")) {
 
 loadEnvFile();
 
+/**
+ * Public origin used for verification links and the same-origin guard.
+ * APP_ORIGIN wins; otherwise use the URL the host injects for this service so a
+ * fresh Fly/Render deploy works before anyone types the domain by hand
+ * (Render sets RENDER_EXTERNAL_URL, Fly exposes FLY_APP_NAME).
+ */
+function resolveAppOrigin(): string {
+  const explicit = process.env.APP_ORIGIN?.trim();
+  if (explicit) return explicit;
+  const renderUrl = process.env.RENDER_EXTERNAL_URL?.trim();
+  if (renderUrl) return renderUrl;
+  const flyApp = process.env.FLY_APP_NAME?.trim();
+  if (flyApp) return `https://${flyApp}.fly.dev`;
+  return "http://localhost:3001";
+}
+
 export const env = {
   nodeEnv: process.env.NODE_ENV ?? "development",
   isProd: process.env.NODE_ENV === "production",
   // Render (and most container hosts) inject PORT; Fly uses API_PORT/internal_port.
   apiPort: Number(process.env.PORT ?? process.env.API_PORT ?? 8787),
-  appOrigin: (process.env.APP_ORIGIN ?? "http://localhost:3001").replace(/\/$/, ""),
+  appOrigin: resolveAppOrigin().replace(/\/$/, ""),
   sessionSecret:
     process.env.SESSION_SECRET ??
     (process.env.NODE_ENV === "production" ? "" : "dev-only-insecure-session-secret"),
