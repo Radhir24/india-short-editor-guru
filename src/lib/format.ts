@@ -2,6 +2,9 @@ import type { JobStatus } from "./api";
 
 export const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
+/** "1 credit" / "3 credits" — never "credit(s)". */
+export const countLabel = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
 export const formatDate = (iso: string | null | undefined) => {
   if (!iso) return "—";
   return new Date(iso).toLocaleString("en-IN", {

@@ -14,7 +14,7 @@ import {
   Toggle,
 } from "../components/ui";
 import { ApiError, api, type Entitlement } from "../lib/api";
-import { ASPECTS, CATEGORIES, FONTS, INTENSITIES, POSITIONS } from "../lib/format";
+import { ASPECTS, CATEGORIES, countLabel, FONTS, INTENSITIES, POSITIONS } from "../lib/format";
 
 type Capabilities = {
   rendering: { ready: boolean; detail: string };
@@ -74,6 +74,19 @@ const SAMPLE: Record<string, string> = {
   kn: "ಇದು ನಿಜವಾಗಿಯೂ ಒಂದು ಒಳ್ಳೆಯ ಐಡಿಯಾ",
   ml: "ഇത് ശരിക്കും ഒരു നല്ല ആശയമാണ്",
   auto: "Captions match the spoken language",
+};
+
+/** Short caption used inside the tiny style-pack preview frame (it is only 40px wide). */
+const SAMPLE_THUMB: Record<string, string> = {
+  te: "సూపర్ ఐడియా",
+  "te-Latn": "super idea",
+  en: "great idea",
+  hi: "शानदार आइडिया",
+  "hi-Latn": "shandar idea",
+  ta: "அருமையானது",
+  kn: "ಒಳ್ಳೆಯದು",
+  ml: "നല്ല ആശയം",
+  auto: "spoken words",
 };
 
 const aspectCopy: Record<string, string> = {
@@ -230,7 +243,7 @@ export default function EditSettings() {
             {entitlement.subscription?.plan.unlimited
               ? "Unlimited plan"
               : entitlement.subscription
-                ? `${entitlement.remaining} credits left`
+                ? `${countLabel(entitlement.remaining ?? 0, "credit")} left`
                 : entitlement.free_credit_available
                   ? "Free edit available"
                   : "No credits"}
@@ -286,7 +299,7 @@ export default function EditSettings() {
                       <p className="text-sm font-medium text-white">{preset.name}</p>
                       {active ? <Badge tone="success" className="ml-auto">Selected</Badge> : null}
                     </div>
-                    <p className="relative mt-0.5 text-[11px] text-slate-400">{preset.tagline}</p>
+                    <p className="relative mt-0.5 break-words text-[11px] leading-relaxed text-slate-400">{preset.tagline}</p>
                     <div className="relative mt-2 flex gap-2">
                       <div
                         className="relative h-16 w-10 shrink-0 overflow-hidden rounded-md border border-white/10"
@@ -295,10 +308,10 @@ export default function EditSettings() {
                         }}
                       >
                         <span
-                          className="absolute inset-x-0.5 bottom-1.5 block text-center text-[6px] font-bold leading-tight"
+                          className="absolute inset-x-0.5 bottom-1 block break-words px-0.5 text-center text-[6px] font-bold leading-[1.35]"
                           style={{ color: preset.caption.text_color }}
                         >
-                          {sample.split(" ").slice(0, 4).join(" ")}
+                          {SAMPLE_THUMB[form.caption_language] ?? SAMPLE_THUMB.en}
                         </span>
                         <span className="absolute inset-x-0 top-0 h-1/3 bg-black/20" />
                       </div>

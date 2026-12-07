@@ -168,7 +168,7 @@ adminRouter.post("/payments/:id/approve", (req, res) => {
   notify(
     payment.user_id,
     "Payment approved",
-    `${plan.name} is now active. ${plan.unlimited ? "Unlimited jobs" : `${plan.quota_total} video credits`} valid for ${Math.round(plan.duration_hours / 24)} day(s).`,
+    `${plan.name} is now active. ${plan.unlimited ? "Unlimited jobs" : `${plan.quota_total} video credit${plan.quota_total === 1 ? "" : "s"}`} valid for ${Math.round(plan.duration_hours / 24)} day${Math.round(plan.duration_hours / 24) === 1 ? "" : "s"}.`,
     "success",
   );
   res.json({ ok: true, subscription_id: result });

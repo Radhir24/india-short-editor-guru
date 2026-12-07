@@ -283,7 +283,7 @@ export default function Landing() {
                 />
                 <p className="text-base">{preset.emoji}</p>
                 <p className="mt-1 text-sm font-medium text-white">{preset.name}</p>
-                <p className="mt-0.5 text-[11px] leading-snug text-slate-400">{preset.tagline}</p>
+                <p className="mt-0.5 break-words text-[11px] leading-relaxed text-slate-400">{preset.tagline}</p>
               </div>
             ))}
           </div>

@@ -23,7 +23,7 @@ import {
 } from "../components/ui";
 import { ApiError, api, type EditingPlan, type Entitlement, type JobOutput } from "../lib/api";
 import { useAuth } from "../lib/auth";
-import { formatBytes, formatDate, formatDuration, statusLabel, statusTone } from "../lib/format";
+import { countLabel, formatBytes, formatDate, formatDuration, statusLabel, statusTone } from "../lib/format";
 import { reportMessage, whatsappLink } from "../lib/support";
 
 type JobResponse = {
@@ -415,7 +415,9 @@ export default function JobDetail() {
               </h2>
               <p className="text-sm text-slate-300">
                 {data.entitlement.subscription
-                  ? `${data.entitlement.remaining ?? "Unlimited"} credit(s) left on ${data.entitlement.subscription.plan.name}.`
+                  ? data.entitlement.remaining == null
+                    ? `Unlimited credits left on ${data.entitlement.subscription.plan.name}.`
+                    : `${countLabel(data.entitlement.remaining, "credit")} left on ${data.entitlement.subscription.plan.name}.`
                   : data.entitlement.free_credit_available
                     ? "Your free edit is still available."
                     : "No active plan."}
