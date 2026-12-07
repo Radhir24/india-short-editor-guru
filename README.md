@@ -217,6 +217,12 @@ The app is one Node service (Express + SQLite + in-process FFmpeg worker) that a
 SPA. It therefore needs a container host with a **persistent disk** and at least ~1 GB RAM for FFmpeg.
 Static hosting, Vercel/Netlify functions or Cloudflare Workers cannot run it.
 
+**GitHub Pages cannot host it either, and that is the usual cause of a blank white tab.** Pages only
+publishes files; it does not build them. Served from a branch it returns the raw `index.html`, whose
+entry is `/src/main.tsx` — the browser refuses to execute it and `#root` stays empty. Even a prebuilt
+bundle on Pages would have no API, no FFmpeg and no database, so every signup, upload and render would
+fail. Use the Render Blueprint below; GitHub holds the code and Render runs it.
+
 The `Dockerfile` is a two-stage build: stage 1 runs `npm ci` + `vite build`, stage 2 installs only
 production dependencies and copies the built SPA and `server/`. It installs Debian's `ffmpeg` (libass +
 HarfBuzz, so Telugu captions shape correctly). `docker-entrypoint.sh` runs as root only long enough to
@@ -270,7 +276,8 @@ fly status && fly logs
 `auto_stop_machines = false` so a machine is never suspended mid-render.
 
 ### Render
-New → Blueprint, pick this repo, Apply. Render generates `SESSION_SECRET`, creates the 10 GB `iseg-data`
+Fastest path: open <https://render.com/deploy?repo=https://github.com/Radhir24/india-short-editor-guru>
+and sign in — the Blueprint is pre-filled. Or: New → Blueprint, pick this repo, Apply. Render generates `SESSION_SECRET`, creates the 10 GB `iseg-data`
 disk at `/data` and only asks for the `sync: false` values (`OPENAI_API_KEY`, `GEMINI_API_KEY`,
 `SMTP_URL`, `MAIL_FROM`). Disks require the Starter plan or higher. `APP_ORIGIN` is not needed: the app
 uses Render's own `RENDER_EXTERNAL_URL`. First boot logs the listening port, the SQLite path and the
